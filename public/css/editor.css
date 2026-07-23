@@ -1,0 +1,396 @@
+/* Editor CSS Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    overflow: hidden;
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    border-bottom: 2px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.toolbar-section {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.project-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+/* Editor Content */
+.editor-content {
+    display: grid;
+    grid-template-columns: 200px 1fr 250px;
+    gap: 10px;
+    padding: 10px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sign Library */
+.sign-library {
+    background: white;
+    border-radius: 8px;
+    overflow-y: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sign-library h3 {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    background: #f8f9fa;
+    margin: 0;
+    font-size: 14px;
+}
+
+.library-tabs {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.lib-tab {
+    padding: 6px 10px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.lib-tab:hover {
+    background: #e0e0e0;
+}
+
+.lib-tab.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.signs-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sign-item {
+    padding: 10px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: grab;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.sign-item:hover {
+    background: #e8f4f8;
+    border-color: #667eea;
+    transform: translateX(2px);
+}
+
+.sign-item:active {
+    cursor: grabbing;
+}
+
+/* Canvas Area */
+.canvas-area {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#mainCanvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: crosshair;
+}
+
+/* Properties Panel */
+.properties-panel {
+    background: white;
+    border-radius: 8px;
+    overflow-y: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.properties-panel h3 {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    background: #f8f9fa;
+    margin: 0;
+    font-size: 14px;
+}
+
+#propertiesContent {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+#propertiesContent p {
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.property-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.property-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.property-group p {
+    font-size: 13px;
+    color: #333;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    margin: 0;
+}
+
+.property-group input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.property-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.property-group .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Validation Results */
+#validationResults {
+    padding: 15px;
+}
+
+#validationResults p {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+#validationResults h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 13px;
+}
+
+#validationResults ul {
+    list-style: none;
+    margin-left: 0;
+}
+
+#validationResults li {
+    padding: 8px 10px;
+    background: #fee;
+    margin-bottom: 5px;
+    border-left: 3px solid #dc3545;
+    font-size: 12px;
+}
+
+/* Document Generation */
+.doc-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.doc-buttons .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .editor-content {
+        grid-template-columns: 150px 1fr 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .editor-content {
+        grid-template-columns: 1fr;
+    }
+
+    .sign-library,
+    .properties-panel {
+        display: none;
+    }
+}
